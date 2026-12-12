@@ -1,0 +1,6 @@
+{
+  "name": "pktshopping",
+  "description": "Pattukkottai local grocery and retail e-commerce app with real-time Firestore catalog, in-app ordering, and PIN-protected admin panel",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

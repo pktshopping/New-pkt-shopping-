@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A local grocery or retail item available for Pattukkottai delivery.",
+      "type": "object",
+      "properties": {
+        "storeId": {
+          "type": "string",
+          "description": "Store scope identifier; always 'pktshopping'."
+        },
+        "nameEn": {
+          "type": "string",
+          "description": "Product name in English."
+        },
+        "nameTa": {
+          "type": "string",
+          "description": "Product name in Tamil."
+        },
+        "category": {
+          "type": "string",
+          "description": "Product category (e.g., Oils, Masala, Groceries, Essentials)."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Weight or pack unit (e.g., 500 g, 1 L, 1 Pack)."
+        },
+        "price": {
+          "type": "number",
+          "description": "Regular MRP price in INR."
+        },
+        "offerPrice": {
+          "type": "number",
+          "description": "Selling / offer price in INR."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the product is currently in stock."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Firebase Storage HTTPS URL or compressed image data URI."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "Admin UID who created the product."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "storeId",
+        "nameEn",
+        "nameTa",
+        "category",
+        "unit",
+        "price",
+        "offerPrice",
+        "inStock",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer grocery order restricted strictly to Pattukkottai pincodes (614601, 614602).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated customer UID."
+        },
+        "orderNumber": {
+          "type": "string",
+          "description": "Readable order code such as PKT-4821."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name."
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "10-digit customer mobile number."
+        },
+        "streetAddress": {
+          "type": "string",
+          "description": "Full street address in Pattukkottai."
+        },
+        "area": {
+          "type": "string",
+          "description": "Pattukkottai town or nearby local area."
+        },
+        "pincode": {
+          "type": "string",
+          "enum": ["614601", "614602"],
+          "description": "Pattukkottai delivery pincode."
+        },
+        "landmark": {
+          "type": "string",
+          "description": "Optional nearby landmark."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Cash on Delivery"],
+          "description": "In-app payment method."
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered line items (1 to 50 items)."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total order bill in INR."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "ORDER_PLACED",
+            "ACCEPTED",
+            "PACKED",
+            "OUT_FOR_DELIVERY",
+            "DELIVERED",
+            "CANCELLED"
+          ],
+          "description": "Live fulfillment status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Order creation server timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Order update server timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "orderNumber",
+        "customerName",
+        "mobileNumber",
+        "streetAddress",
+        "area",
+        "pincode",
+        "paymentMethod",
+        "items",
+        "totalAmount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Admin PIN configuration and Pattukkottai store settings.",
+      "type": "object",
+      "properties": {
+        "pinHash": {
+          "type": "string",
+          "description": "SHA-256 hex digest of the 4-digit admin PIN."
+        },
+        "storeName": {
+          "type": "string",
+          "description": "Display name of the store."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin UID who updated settings."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp."
+        }
+      },
+      "required": [
+        "pinHash",
+        "storeName",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin user record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Admin user UID."
+        },
+        "email": {
+          "type": "string",
+          "description": "Admin user email."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Assignment timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Pattukkottai product catalog items managed by admin and browsed by customers."
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "Customer orders strictly limited to Pattukkottai pincodes 614601 and 614602."
+    },
+    "/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/AdminSettings"
+      },
+      "description": "Store admin configuration including PIN hash."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Authorized admin UIDs."
+    }
+  }
+}
